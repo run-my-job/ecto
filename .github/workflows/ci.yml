@@ -1,9 +1,5 @@
 name: CI
-on:
-  push:
-    branches: [master]
-  pull_request:
-    branches: [master]
+on: push
 
 permissions:
   contents: read
@@ -11,7 +7,7 @@ permissions:
 jobs:
   unit-test:
     name: unit test
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     env:
       FORCE_COLOR: 1
       MIX_ENV: test
@@ -43,7 +39,8 @@ jobs:
           path: |
             deps
             _build
-          key: ${{ runner.os }}-${{ matrix.elixir }}-${{ matrix.otp }}-${{ hashFiles('**/mix.lock') }}
+          key: ${{ runner.os }}-${{ matrix.elixir }}-${{ matrix.otp }}-${{ 
+            hashFiles('**/mix.lock') }}
           restore-keys: |
             ${{ runner.os }}-${{ matrix.elixir }}-${{ matrix.otp }}-
       - name: Install dependencies
@@ -61,7 +58,7 @@ jobs:
 
   integration-test:
     name: integration test
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     env:
       FORCE_COLOR: 1
     strategy:
@@ -75,4 +72,5 @@ jobs:
       - uses: earthly/actions-setup@v1
       - uses: actions/checkout@v3
       - name: ecto integration-test under ${{matrix.elixirbase}}
-        run: earthly -P --ci --build-arg ELIXIR_BASE=${{matrix.elixirbase}} +integration-test
+        run: earthly -P --ci --build-arg ELIXIR_BASE=${{matrix.elixirbase}} 
+          +integration-test
